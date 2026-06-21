@@ -1,1 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⭕ Grade 11 Advanced Inspire - Centripetal Force & Acceleration (2.2)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        body.en-mode { font-family: 'Inter', sans-serif; }
+        .correct { background-color: #dcfce7 !important; border-color: #16a34a !important; }
+        .incorrect { background-color: #fee2e2 !important; border-color: #dc2626 !important; }
+        .formula { font-family: 'Times New Roman', serif; font-style: italic; direction: ltr; display: inline-block; }
+        .timer-warning { color: #dc2626 !important; animation: pulse 1s infinite; }
+        @keyframes pulse { 50% { opacity: 0.7; } }
+        @media print { .no-print { display: none !important; } }
+        .success-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 0.875rem; }
+        .grade-excellent { background: #dcfce7; color: #166534; }
+        .grade-good { background: #fef3c7; color: #92400e; }
+        .grade-pass { background: #dbeafe; color: #1e40af; }
+        .grade-fail { background: #fee2e2; color: #991b1b; }
+        .lang-switch {
+            position: fixed; top: 16px; left: 16px; z-index: 100;
+            background: white; padding: 6px; border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15); display: flex; gap: 4px;
+            border: 2px solid #0d9488;
+        }
+        [dir="ltr"] .lang-switch { left: auto; right: 16px; }
+        .lang-btn {
+            padding: 6px 14px; border-radius: 20px; cursor: pointer; font-weight: bold;
+            transition: all 0.3s; border: none; font-size: 0.875rem;
+            background: transparent; color: #6b7280;
+        }
+        .lang-btn.active { background: #0d9488; color: white; box-shadow: 0 2px 6px rgba(13,148,136,0.4); }
+        .lang-btn:hover:not(.active) { background: #f0fdfa; color: #0d9488; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 p-4 md:p-8 min-h-screen">
 
+    <div class="lang-switch no-print">
+        <button class="lang-btn active" onclick="setLanguage('ar')" id="btn-ar">عربي</button>
+        <button class="lang-btn" onclick="setLanguage('en')" id="btn-en">EN</button>
+    </div>
+
+    <div id="timer-container" class="max-w-4xl mx-auto mb-4 text-center no-print">
+        <div class="bg-white p-4 rounded-xl shadow-md inline-block border-2 border-teal-100">
+            <span class="text-gray-600 ml-2" data-ar="⏱️ الوقت المتبقي:" data-en="⏱️ Time Remaining:">⏱️ الوقت المتبقي:</span>
+            <span id="timer" class="text-2xl font-bold text-teal-600 font-mono">60:00</span>
+        </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto mb-6 flex flex-wrap gap-3 justify-center no-print">
+        <button onclick="toggleAnswers()" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2 rounded-lg font-medium transition shadow cursor-pointer" data-ar="👁️ إظهار / إخفاء الإجابات" data-en="👁️ Show / Hide Answers">👁️ إظهار / إخفاء الإجابات</button>
+        <button onclick="window.print()" class="bg-gray-800 hover:bg-gray-900 text-white px-5 py-2 rounded-lg font-medium transition shadow cursor-pointer" data-ar="🖨️ طباعة / PDF" data-en="🖨️ Print / PDF">🖨️ طباعة / PDF</button>
+    </div>
+
+    <header class="max-w-4xl mx-auto bg-white p-6 rounded-xl shadow-md mb-8 border-r-4 border-teal-600">
+        <div class="text-center">
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2" data-ar="⭕ فيزياء الصف الحادي عشر متقدم - Inspire" data-en="⭕ Grade 11 Advanced Physics - Inspire">⭕ فيزياء الصف الحادي عشر متقدم - Inspire</h1>
+            <h2 class="text-lg text-teal-600 font-semibold" data-ar="الدرس 2.2: القوة والعجلة المركزية" data-en="Lesson 2.2: Centripetal Force & Acceleration">الدرس 2.2: القوة والعجلة المركزية</h2>
+            <p class="text-sm text-gray-600 mt-2" data-ar="العجلة المركزية، القوة المركزية، المنعطفات، الحركة الدائرية الرأسية" data-en="Centripetal Acceleration, Centripetal Force, Curves & Vertical Circular Motion">العجلة المركزية، القوة المركزية، المنعطفات، الحركة الدائرية الرأسية</p>
+        </div>
+        <div class="mt-4 flex flex-wrap justify-center gap-4 text-sm text-gray-600">
+            <span><span data-ar="📅 التاريخ:" data-en="📅 Date:">📅 التاريخ:</span> <input type="text" class="border-b border-gray-400 bg-transparent w-28 text-center"></span>
+            <span><span data-ar="👤 الاسم:" data-en="👤 Name:">👤 الاسم:</span> <input type="text" id="studentName" class="border-b border-gray-400 bg-transparent w-32 text-center" placeholder="Enter name"></span>
+            <span><span data-ar="🏫 الشعبة:" data-en="🏫 Class:">🏫 الشعبة:</span> <input type="text" id="studentClass" class="border-b border-gray-400 bg-transparent w-28 text-center" placeholder="Class"></span>
+            <span><span data-ar="⏱️ المدة: 60 دقيقة" data-en="⏱️ Duration: 60 min">⏱️ المدة: 60 دقيقة</span></span>
+            <span><span data-ar="📊 المجموع: 100 درجة" data-en="📊 Total: 100 pts">📊 المجموع: 100 درجة</span></span>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto space-y-8" id="exam-content"></main>
+
+    <div class="text-center no-print pb-8 mt-8">
+        <button onclick="gradeExam()" class="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-lg px-10 py-4 rounded-xl font-bold shadow-xl transition transform hover:scale-105 cursor-pointer" data-ar="📝 تسليم وتصحيح الامتحان" data-en="📝 Submit & Grade Exam">📝 تسليم وتصحيح الامتحان</button>
+    </div>
+
+    <div id="results-panel" class="max-w-4xl mx-auto mt-8 bg-white p-8 rounded-2xl shadow-2xl border-t-4 border-emerald-500 hidden no-print">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6 text-center" data-ar="📊 نتائج الامتحان" data-en="📊 Exam Results">📊 نتائج الامتحان</h2>
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-blue-50 p-4 rounded-xl text-center"><p data-ar="اسم الطالب" data-en="Student Name">اسم الطالب</p><p id="res-name" class="font-bold text-xl text-teal-700">-</p></div>
+            <div class="bg-purple-50 p-4 rounded-xl text-center"><p data-ar="التاريخ" data-en="Date">التاريخ</p><p id="res-date" class="font-bold text-xl text-purple-700">-</p></div>
+            <div class="bg-emerald-50 p-4 rounded-xl text-center"><p data-ar="المجموع" data-en="Score">المجموع</p><p id="res-total" class="font-bold text-3xl text-emerald-600">0 / 100</p></div>
+        </div>
+        <div class="text-center mb-6">
+            <span id="success-badge" class="success-badge grade-excellent">-</span>
+            <p id="success-percent" class="text-4xl font-bold text-emerald-600 mt-2">100%</p>
+            <p class="text-sm text-gray-500" data-ar="نسبة النجاح" data-en="Success Rate">نسبة النجاح</p>
+        </div>
+        <div class="bg-gray-50 p-6 rounded-xl mb-6">
+            <h3 class="font-bold text-lg mb-4 text-gray-800" data-ar="📈 تفصيل الأداء حسب القسم:" data-en="📈 Performance Breakdown:">📈 تفصيل الأداء حسب القسم:</h3>
+            <div class="space-y-3">
+                <div class="flex justify-between items-center"><span class="text-gray-700" data-ar="العجلة المركزية" data-en="Centripetal Acceleration">العجلة المركزية</span><span id="sec1-score" class="font-bold text-teal-600">0/4</span></div>
+                <div class="flex justify-between items-center"><span class="text-gray-700" data-ar="القوة المركزية" data-en="Centripetal Force">القوة المركزية</span><span id="sec2-score" class="font-bold text-teal-600">0/4</span></div>
+                <div class="flex justify-between items-center"><span class="text-gray-700" data-ar="المنعطفات المسطحة والمائلة" data-en="Flat & Banked Curves">المنعطفات المسطحة والمائلة</span><span id="sec3-score" class="font-bold text-teal-600">0/4</span></div>
+                <div class="flex justify-between items-center"><span class="text-gray-700" data-ar="الحركة الدائرية الرأسية" data-en="Vertical Circular Motion">الحركة الدائرية الرأسية</span><span id="sec4-score" class="font-bold text-teal-600">0/4</span></div>
+                <div class="flex justify-between items-center"><span class="text-gray-700" data-ar="حسابات متقدمة" data-en="Advanced Calculations">حسابات متقدمة</span><span id="sec5-score" class="font-bold text-teal-600">0/4</span></div>
+            </div>
+        </div>
+        <div class="text-center mb-6">
+            <button id="sendEmailBtn" onclick="sendResultsToEmail()" class="bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white text-lg px-8 py-3 rounded-xl font-bold shadow-xl transition transform hover:scale-105 cursor-pointer" data-ar="📧 إرسال النتائج للمعلم" data-en="📧 Send Results to Teacher">📧 إرسال النتائج للمعلم</button>
+            <p id="emailStatus" class="text-sm mt-2 text-center font-medium"></p>
+        </div>
+        <div class="flex gap-3 justify-center">
+            <button onclick="window.print()" class="bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold" data-ar="🖨️ طباعة النتائج" data-en="🖨️ Print Results">🖨️ طباعة النتائج</button>
+        </div>
+    </div>
+
+    <footer class="max-w-4xl mx-auto mt-10 mb-8 text-center text-gray-500 text-sm no-print">
+        © <span data-ar="الفيزياء للصف الحادي عشر متقدم - Inspire | الدرس 2.2: القوة والعجلة المركزية" data-en="Grade 11 Advanced Physics - Inspire | Lesson 2.2: Centripetal Force & Acceleration">الفيزياء للصف الحادي عشر متقدم - Inspire | الدرس 2.2: القوة والعجلة المركزية</span> | Mr. Mohammed Hesham
+    </footer>
+
+<script>
+const examData = {
+    sections: [
+        {
+            id: 'sec1',
+            title: { ar: '🔹 الجزء الأول: العجلة المركزية', en: '🔹 Part 1: Centripetal Acceleration' },
+            questions: [
+                { q: { ar: 'العجلة المركزية (a_c) تتجه دائماً:', en: 'Centripetal acceleration (a_c) always points:' }, options: [{ ar: 'في اتجاه الحركة', en: 'In the direction of motion' }, { ar: 'نحو مركز الدائرة', en: 'Toward the center of the circle' }, { ar: 'بعيداً عن المركز', en: 'Away from the center' }, { ar: 'عمودياً على المستوى', en: 'Perpendicular to the plane' }], correct: 1, answer: { ar: 'العجلة المركزية تتجه دائماً نحو المركز بسبب تغير اتجاه السرعة', en: 'Centripetal acceleration always points toward the center due to change in velocity direction' } },
+                { q: { ar: 'صيغة العجلة المركزية هي:', en: 'The formula for centripetal acceleration is:' }, options: [{ ar: 'a_c = v/r', en: 'a_c = v/r' }, { ar: 'a_c = v²/r = ω²r', en: 'a_c = v²/r = ω²r' }, { ar: 'a_c = vr', en: 'a_c = vr' }, { ar: 'a_c = r/v', en: 'a_c = r/v' }], correct: 1, answer: { ar: 'a_c = v²/r = ω²r (صيغتان متكافئتان)', en: 'a_c = v²/r = ω²r (two equivalent formulas)' } },
+                { q: { ar: 'سيارة تدور في مسار دائري نصف قطره 50 m بسرعة 20 m/s، العجلة المركزية:', en: 'A car moves in a circular path of radius 50 m at 20 m/s, centripetal acceleration:' }, options: [{ ar: '8 m/s²', en: '8 m/s²' }, { ar: '4 m/s²', en: '4 m/s²' }, { ar: '10 m/s²', en: '10 m/s²' }, { ar: '0.4 m/s²', en: '0.4 m/s²' }], correct: 0, answer: { ar: 'a_c = v²/r = 400/50 = 8 m/s²', en: 'a_c = v²/r = 400/50 = 8 m/s²' } },
+                { q: { ar: 'إذا تضاعفت السرعة في الحركة الدائرية (مع ثبات r)، فإن العجلة المركزية:', en: 'If velocity doubles in circular motion (with constant r), centripetal acceleration:' }, options: [{ ar: 'تتضاعف', en: 'Doubles' }, { ar: 'تزداد 4 أضعاف', en: 'Increases 4 times' }, { ar: 'تقل للنصف', en: 'Halves' }, { ar: 'تبقى ثابتة', en: 'Remains constant' }], correct: 1, answer: { ar: 'a_c ∝ v²، إذن مضاعفة v تعني 2² = 4 أضعاف', en: 'a_c ∝ v², so doubling v means 2² = 4 times' } }
+            ]
+        },
+        {
+            id: 'sec2',
+            title: { ar: '🔹 الجزء الثاني: القوة المركزية', en: '🔹 Part 2: Centripetal Force' },
+            questions: [
+                { q: { ar: 'صيغة القوة المركزية هي:', en: 'The formula for centripetal force is:' }, options: [{ ar: 'F_c = mv/r', en: 'F_c = mv/r' }, { ar: 'F_c = mv²/r = mω²r', en: 'F_c = mv²/r = mω²r' }, { ar: 'F_c = mvr', en: 'F_c = mvr' }, { ar: 'F_c = m²v/r', en: 'F_c = m²v/r' }], correct: 1, answer: { ar: 'F_c = ma_c = mv²/r = mω²r', en: 'F_c = ma_c = mv²/r = mω²r' } },
+                { q: { ar: 'القوة المركزية في الحقيقة:', en: 'The centripetal force actually is:' }, options: [{ ar: 'قوة جديدة مستقلة', en: 'A new independent force' }, { ar: 'قوة وهمية لا وجود لها', en: 'A fictitious force with no existence' }, { ar: 'محصلة القوى المؤثرة نحو المركز', en: 'The net force directed toward the center' }, { ar: 'قوة الاحتكاك فقط', en: 'Only friction force' }], correct: 2, answer: { ar: 'ليست قوة جديدة، بل محصلة القوى الموجودة (احتكاك، شد، جاذبية...)', en: 'Not a new force, but the resultant of existing forces (friction, tension, gravity...)' } },
+                { q: { ar: 'في منعطف مسطح، القوة التي توفر القوة المركزية هي:', en: 'In a flat curve, the force providing centripetal force is:' }, options: [{ ar: 'قوة الاحتكاك', en: 'Friction force' }, { ar: 'القوة العمودية', en: 'Normal force' }, { ar: 'الوزن', en: 'Weight' }, { ar: 'قوة الشد', en: 'Tension force' }], correct: 0, answer: { ar: 'الاحتكاك بين الإطارات والطريق يوفر القوة المركزية', en: 'Friction between tires and road provides centripetal force' } },
+                { q: { ar: 'في الحركة الدائرية الرأسية عند أسفل المسار، الشد في الخيط:', en: 'In vertical circular motion at the bottom of the path, tension in the string:' }, options: [{ ar: 'T = mv²/r - mg', en: 'T = mv²/r - mg' }, { ar: 'T = mv²/r', en: 'T = mv²/r' }, { ar: 'T = mv²/r + mg', en: 'T = mv²/r + mg' }, { ar: 'T = mg - mv²/r', en: 'T = mg - mv²/r' }], correct: 2, answer: { ar: 'في الأسفل: F_c = T - mg → T = mv²/r + mg (أقصى شد)', en: 'At bottom: F_c = T - mg → T = mv²/r + mg (maximum tension)' } }
+            ]
+        },
+        {
+            id: 'sec3',
+            title: { ar: '🔹 الجزء الثالث: المنعطفات المسطحة والمائلة', en: '🔹 Part 3: Flat & Banked Curves' },
+            questions: [
+                { q: { ar: 'السرعة القصوى لسيارة في منعطف مسطح نصف قطره R ومعامل احتكاك μ_s:', en: 'Maximum speed for a car on a flat curve of radius R and friction coefficient μ_s:' }, options: [{ ar: 'v = √(μ_s g R)', en: 'v = √(μ_s g R)' }, { ar: 'v = μ_s g R', en: 'v = μ_s g R' }, { ar: 'v = √(gR/μ_s)', en: 'v = √(gR/μ_s)' }, { ar: 'v = μ_s R', en: 'v = μ_s R' }], correct: 0, answer: { ar: 'μ_s mg = mv²/R → v = √(μ_s g R)', en: 'μ_s mg = mv²/R → v = √(μ_s g R)' } },
+                { q: { ar: 'في منعطف مائل بدون احتكاك، الزاوية المثالية تحقق:', en: 'In a banked curve without friction, the ideal angle satisfies:' }, options: [{ ar: 'tan θ = v²/(Rg)', en: 'tan θ = v²/(Rg)' }, { ar: 'sin θ = v²/(Rg)', en: 'sin θ = v²/(Rg)' }, { ar: 'cos θ = v²/(Rg)', en: 'cos θ = v²/(Rg)' }, { ar: 'θ = v²/R', en: 'θ = v²/R' }], correct: 0, answer: { ar: 'N sin θ = mv²/R و N cos θ = mg → tan θ = v²/(Rg)', en: 'N sin θ = mv²/R and N cos θ = mg → tan θ = v²/(Rg)' } },
+                { q: { ar: 'الهدف من جعل المنعطفات مائلة (Banked) هو:', en: 'The purpose of banking curves is:' }, options: [{ ar: 'زيادة السرعة فقط', en: 'Increase speed only' }, { ar: 'تقليل الاعتماد على الاحتكاك', en: 'Reduce reliance on friction' }, { ar: 'زيادة الوزن', en: 'Increase weight' }, { ar: 'تقليل نصف القطر', en: 'Reduce radius' }], correct: 1, answer: { ar: 'الميل يسمح للمكون الأفقي للقوة العمودية بتوفير القوة المركزية', en: 'Banking allows horizontal component of normal force to provide centripetal force' } },
+                { q: { ar: 'في الدوار (Rotor) amusement ride، الشرط لعدم الانزلاق:', en: 'In a Rotor amusement ride, the condition to not slide down:' }, options: [{ ar: 'N = mg', en: 'N = mg' }, { ar: 'μ_s N ≥ mg', en: 'μ_s N ≥ mg' }, { ar: 'N ≥ μ_s mg', en: 'N ≥ μ_s mg' }, { ar: 'mg = μ_s v²/r', en: 'mg = μ_s v²/r' }], correct: 1, answer: { ar: 'الاحتكاك لأعلى ≥ الوزن لأسفل: μ_s(mω²r) ≥ mg', en: 'Friction upward ≥ Weight downward: μ_s(mω²r) ≥ mg' } }
+            ]
+        },
+        {
+            id: 'sec4',
+            title: { ar: '🔹 الجزء الرابع: الحركة الدائرية الرأسية', en: '🔹 Part 4: Vertical Circular Motion' },
+            questions: [
+                { q: { ar: 'في أعلى مسار دائري رأسي، معادلة القوة المركزية:', en: 'At the top of a vertical circular path, the centripetal force equation:' }, options: [{ ar: 'T + mg = mv²/r', en: 'T + mg = mv²/r' }, { ar: 'T - mg = mv²/r', en: 'T - mg = mv²/r' }, { ar: 'mg - T = mv²/r', en: 'mg - T = mv²/r' }, { ar: 'T = mv²/r', en: 'T = mv²/r' }], correct: 0, answer: { ar: 'في الأعلى: كل من الشد والوزن يتجهان نحو المركز → T + mg = mv²/r', en: 'At top: both tension and weight point toward center → T + mg = mv²/r' } },
+                { q: { ar: 'السرعة الدنيا في أعلى مسار دائري (عندما T = 0):', en: 'Minimum speed at top of circular path (when T = 0):' }, options: [{ ar: 'v = √(2rg)', en: 'v = √(2rg)' }, { ar: 'v = √(rg)', en: 'v = √(rg)' }, { ar: 'v = rg', en: 'v = rg' }, { ar: 'v = √(2g/r)', en: 'v = √(2g/r)' }], correct: 1, answer: { ar: 'عند T = 0: mg = mv²/r → v = √(rg)', en: 'When T = 0: mg = mv²/r → v = √(rg)' } },
+                { q: { ar: 'في أسفل مسار دائري رأسي، الشد في الخيط:', en: 'At the bottom of a vertical circular path, tension in the string:' }, options: [{ ar: 'أقل من الوزن', en: 'Less than weight' }, { ar: 'يساوي الوزن', en: 'Equals weight' }, { ar: 'أكبر من الوزن', en: 'Greater than weight' }, { ar: 'يساوي صفراً', en: 'Equals zero' }], correct: 2, answer: { ar: 'T = mv²/r + mg، إذن T > mg دائماً (أقصى شد في الأسفل)', en: 'T = mv²/r + mg, so T > mg always (maximum tension at bottom)' } },
+                { q: { ar: 'السرعة الدنيا للدوران في الدوار (Rotor) نصف قطره r ومعامل احتكاك μ_s:', en: 'Minimum angular speed for Rotor of radius r and friction coefficient μ_s:' }, options: [{ ar: 'ω = √(g/r)', en: 'ω = √(g/r)' }, { ar: 'ω = √(g/(μ_s r))', en: 'ω = √(g/(μ_s r))' }, { ar: 'ω = √(μ_s g/r)', en: 'ω = √(μ_s g/r)' }, { ar: 'ω = g/(μ_s r)', en: 'ω = g/(μ_s r)' }], correct: 1, answer: { ar: 'μ_s mω²r = mg → ω = √(g/(μ_s r))', en: 'μ_s mω²r = mg → ω = √(g/(μ_s r))' } }
+            ]
+        },
+        {
+            id: 'sec5',
+            title: { ar: '🔹 الجزء الخامس: حسابات متقدمة', en: '🔹 Part 5: Advanced Calculations' },
+            questions: [
+                { q: { ar: 'جهاز طرد مركزي يدور بسرعة 100,000 rev/min، السرعة الزاوية بـ rad/s:', en: 'A centrifuge rotates at 100,000 rev/min, angular velocity in rad/s:' }, options: [{ ar: '1,047 rad/s', en: '1,047 rad/s' }, { ar: '10,472 rad/s', en: '10,472 rad/s' }, { ar: '100,000 rad/s', en: '100,000 rad/s' }, { ar: '1,667 rad/s', en: '1,667 rad/s' }], correct: 1, answer: { ar: 'ω = 100,000 × 2π/60 ≈ 10,472 rad/s', en: 'ω = 100,000 × 2π/60 ≈ 10,472 rad/s' } },
+                { q: { ar: 'كرة جولف (0.045 kg) انطلقت بسرعة 65 m/s خلال 0.0005 s. متوسط القوة:', en: 'A golf ball (0.045 kg) launched at 65 m/s in 0.0005 s. Average force:' }, options: [{ ar: '2,925 N', en: '2,925 N' }, { ar: '5,850 N', en: '5,850 N' }, { ar: '29,250 N', en: '29,250 N' }, { ar: '58,500 N', en: '58,500 N' }], correct: 1, answer: { ar: 'F = mΔv/Δt = (0.045)(65)/0.0005 = 5,850 N', en: 'F = mΔv/Δt = (0.045)(65)/0.0005 = 5,850 N' } },
+                { q: { ar: 'جسم على خط الاستواء (R = 6.37 × 10⁶ m)، سرعته الخطية بسبب دوران الأرض:', en: 'An object at the equator (R = 6.37 × 10⁶ m), its linear velocity due to Earth\'s rotation:' }, options: [{ ar: '100 m/s', en: '100 m/s' }, { ar: '464 m/s', en: '464 m/s' }, { ar: '1000 m/s', en: '1000 m/s' }, { ar: '10,000 m/s', en: '10,000 m/s' }], correct: 1, answer: { ar: 'v = Rω = (6.37×10⁶)(7.27×10⁻⁵) ≈ 464 m/s', en: 'v = Rω = (6.37×10⁶)(7.27×10⁻⁵) ≈ 464 m/s' } },
+                { q: { ar: 'سيارتان كتلتهما 1000 kg و 1500 kg اصطدمتا والتزقتا. الأولى بسرعة 6 m/s والثانية ساكنة. السرعة النهائية:', en: 'Two cars (1000 kg and 1500 kg) collide and stick. First at 6 m/s, second at rest. Final velocity:' }, options: [{ ar: '2.4 m/s', en: '2.4 m/s' }, { ar: '3.6 m/s', en: '3.6 m/s' }, { ar: '6 m/s', en: '6 m/s' }, { ar: '1.5 m/s', en: '1.5 m/s' }], correct: 0, answer: { ar: 'v\' = (1000×6 + 1500×0)/(1000+1500) = 6000/2500 = 2.4 m/s', en: 'v\' = (1000×6 + 1500×0)/(1000+1500) = 6000/2500 = 2.4 m/s' } }
+            ]
+        }
+    ]
+};
+
+let currentLang = 'ar';
+let timeRemaining = 3600;
+let timerInterval;
+
+function setLanguage(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.body.classList.toggle('en-mode', lang === 'en');
+    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+    });
+    renderExam();
+}
+
+function renderExam() {
+    const container = document.getElementById('exam-content');
+    const labels = {
+        ar: { option: ['أ', 'ب', 'ج', 'د'], answer: '✅ الإجابة:' },
+        en: { option: ['A', 'B', 'C', 'D'], answer: '✅ Answer:' }
+    };
+    const lbl = labels[currentLang];
+    const isRTL = currentLang === 'ar';
+
+    let html = '';
+    let globalIdx = 1;
+
+    examData.sections.forEach((section) => {
+        html += `<section class="bg-white p-6 rounded-xl shadow-lg">
+            <h2 class="text-xl font-bold mb-4 text-teal-700">${section.title[currentLang]}</h2>
+            <ol class="space-y-4 text-sm">`;
+
+        section.questions.forEach((q) => {
+            const borderSide = isRTL ? 'border-r-4 pr-4' : 'border-l-4 pl-4';
+            html += `<li class="${borderSide} border-teal-500 py-2" id="q-${globalIdx}">
+                <strong>${globalIdx}.</strong> ${q.q[currentLang]}<br>`;
+
+            q.options.forEach((opt, oIdx) => {
+                const radioSide = isRTL ? 'mr-4 ml-2' : 'ml-4 mr-2';
+                html += `<label class="cursor-pointer block mt-1 ${isRTL ? 'mr-4' : 'ml-4'}">
+                    <input type="radio" name="q${globalIdx}" value="${String.fromCharCode(97 + oIdx)}" class="${radioSide}">
+                    ${lbl.option[oIdx]}) ${opt[currentLang]}
+                </label>`;
+            });
+
+            html += `<div class="answer-box text-green-700 mt-2 font-medium hidden">
+                ${lbl.answer} ${lbl.option[q.correct]}) ${q.options[q.correct][currentLang]} — ${q.answer[currentLang]}
+            </div></li>`;
+            globalIdx++;
+        });
+
+        html += `</ol></section>`;
+    });
+
+    container.innerHTML = html;
+}
+
+function startTimer() {
+    document.getElementById('timer-container').style.display = 'block';
+    timerInterval = setInterval(() => {
+        timeRemaining--;
+        const minutes = Math.floor(timeRemaining / 60);
+        const seconds = timeRemaining % 60;
+        const timerEl = document.getElementById('timer');
+        timerEl.textContent = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+        if (timeRemaining <= 300) timerEl.classList.add('timer-warning');
+        if (timeRemaining <= 0) {
+            clearInterval(timerInterval);
+            alert(currentLang === 'ar' ? "انتهى الوقت! سيتم تسليم الامتحان تلقائياً." : "Time's up!");
+            gradeExam();
+        }
+    }, 1000);
+}
+
+function toggleAnswers() {
+    document.querySelectorAll('.answer-box').forEach(el => el.classList.toggle('hidden'));
+}
+
+function gradeExam() {
+    let correctCount = 0;
+    const correctAnswersLetters = ['b','b','a','b','b','c','a','c','a','a','b','b','a','b','c','c','b','b','c','a'];
+    let sec1=0, sec2=0, sec3=0, sec4=0, sec5=0;
+
+    for (let i = 1; i <= 20; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        const li = document.getElementById(`q-${i}`);
+        const isCorrect = selected && selected.value === correctAnswersLetters[i-1];
+
+        if (isCorrect) {
+            correctCount++;
+            li.classList.add('correct');
+            li.classList.remove('incorrect');
+            if (i <= 4) sec1++;
+            else if (i <= 8) sec2++;
+            else if (i <= 12) sec3++;
+            else if (i <= 16) sec4++;
+            else sec5++;
+        } else {
+            li.classList.add('incorrect');
+            li.classList.remove('correct');
+        }
+    }
+
+    const score = (correctCount / 20) * 100;
+    const successRate = Math.round(score);
+
+    document.getElementById('res-total').textContent = `${Math.round(score)} / 100`;
+    document.getElementById('res-name').textContent = document.getElementById('studentName').value || (currentLang === 'ar' ? 'طالب' : 'Student');
+    document.getElementById('res-date').textContent = new Date().toLocaleDateString(currentLang === 'ar' ? 'ar-AE' : 'en-US');
+    document.getElementById('sec1-score').textContent = `${sec1}/4`;
+    document.getElementById('sec2-score').textContent = `${sec2}/4`;
+    document.getElementById('sec3-score').textContent = `${sec3}/4`;
+    document.getElementById('sec4-score').textContent = `${sec4}/4`;
+    document.getElementById('sec5-score').textContent = `${sec5}/4`;
+
+    const badge = document.getElementById('success-badge');
+    document.getElementById('success-percent').textContent = `${successRate}%`;
+
+    if (currentLang === 'ar') {
+        if (successRate >= 90) { badge.textContent = 'ممتاز'; badge.className = 'success-badge grade-excellent'; }
+        else if (successRate >= 75) { badge.textContent = 'جيد جداً'; badge.className = 'success-badge grade-good'; }
+        else if (successRate >= 50) { badge.textContent = 'جيد'; badge.className = 'success-badge grade-pass'; }
+        else { badge.textContent = 'يحتاج تحسين'; badge.className = 'success-badge grade-fail'; }
+    } else {
+        if (successRate >= 90) { badge.textContent = 'Excellent'; badge.className = 'success-badge grade-excellent'; }
+        else if (successRate >= 75) { badge.textContent = 'Very Good'; badge.className = 'success-badge grade-good'; }
+        else if (successRate >= 50) { badge.textContent = 'Good'; badge.className = 'success-badge grade-pass'; }
+        else { badge.textContent = 'Needs Improvement'; badge.className = 'success-badge grade-fail'; }
+    }
+
+    document.getElementById('results-panel').classList.remove('hidden');
+    document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('sendEmailBtn').classList.remove('hidden');
+}
+
+function sendResultsToEmail() {
+    const btn = document.getElementById('sendEmailBtn');
+    const status = document.getElementById('emailStatus');
+    btn.disabled = true;
+    btn.textContent = currentLang === 'ar' ? '⏳ جاري الإرسال...' : '⏳ Sending...';
+
+    const name = document.getElementById('studentName').value || 'N/A';
+    const studentClass = document.getElementById('studentClass').value || 'N/A';
+    const date = document.querySelector('input[type="text"]').value || new Date().toLocaleDateString();
+    const score = document.getElementById('res-total').textContent;
+    const successRate = document.getElementById('success-percent').textContent;
+
+    const PUBLIC_KEY = "Rb3Lq8tXaFmc5YHUH";
+    const SERVICE_ID = "service_w15m64i";
+    const TEMPLATE_ID = "template_5b0u2tq";
+    const TARGET_EMAIL = "mohammedhesham872@gmail.com";
+
+    emailjs.init(PUBLIC_KEY);
+    emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+        to_email: TARGET_EMAIL, student_name: name, exam_date: date,
+        total_score: score, success_rate: successRate,
+        answers_table: `Score: ${score}, Rate: ${successRate}`
+    }).then(() => {
+        status.textContent = '✅ تم الإرسال بنجاح!';
+        status.style.color = '#059669';
+    }).catch(err => {
+        status.textContent = '❌ فشل الإرسال';
+        status.style.color = '#dc2626';
+        btn.disabled = false;
+    });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    renderExam();
+    startTimer();
+});
+</script>
+</body>
+</html>
